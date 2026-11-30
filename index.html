@@ -1,10 +1,327 @@
 <!doctype html>
-<html>
-  <head>
-    <title>This is the title of the webpage!</title>
-  </head>
-  <body>
-    <H1>Hello World</H1>
-    <p>This is an example paragraph. Anything in the <strong>body</strong> tag will appear on the page, just like this <strong>p</strong> tag and its contents.</p>
-  </body>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ideabus — AI Trading & Finance</title>
+  <meta name="description" content="AI 기반 트레이딩 전략, 퀀트 리서치, 금융 데이터 분석. Machine learning for markets.">
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --surface: #11161d;
+      --border: #1f2630;
+      --text: #e6edf3;
+      --muted: #8b96a5;
+      --accent: #6ee7a7;
+      --accent-dim: #34d399;
+      --danger: #f87171;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans KR", sans-serif;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #fbfcfd;
+        --surface: #ffffff;
+        --border: #e5e9ef;
+        --text: #0f1620;
+        --muted: #5b6774;
+        --accent: #0f9b6a;
+        --accent-dim: #10b981;
+        --danger: #dc2626;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-family: var(--mono);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      font-size: 18px;
+      color: var(--text);
+    }
+    .brand .dot { color: var(--accent); }
+    .nav ul {
+      display: flex; gap: 24px; list-style: none; margin: 0; padding: 0;
+    }
+    .nav ul a { color: var(--muted); font-size: 14px; }
+    .nav ul a:hover { color: var(--text); text-decoration: none; }
+
+    .hero { padding: 96px 0 64px; }
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 20px;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 56px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px;
+      font-weight: 700;
+    }
+    h1 .hl { color: var(--accent); }
+    .lede {
+      font-size: clamp(16px, 2vw, 19px);
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 0 32px;
+    }
+    .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: var(--accent);
+      color: #052e1f;
+      border-color: var(--accent);
+    }
+    .btn.primary:hover { background: var(--accent-dim); text-decoration: none; }
+    .btn:hover { border-color: var(--muted); text-decoration: none; }
+
+    section { padding: 64px 0; border-top: 1px solid var(--border); }
+    section h2 {
+      font-size: 14px;
+      font-family: var(--mono);
+      font-weight: 500;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 0 0 32px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .card .tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .stack span {
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--muted);
+      background: var(--surface);
+    }
+
+    .ticker {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--muted);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px 24px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 32px;
+    }
+    .ticker .row { display: flex; justify-content: space-between; }
+    .ticker .up { color: var(--accent); }
+    .ticker .down { color: var(--danger); }
+
+    footer {
+      padding: 40px 0 64px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">ideabus<span class="dot">.</span></div>
+      <ul>
+        <li><a href="#focus">Focus</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="border-top: none;">
+      <span class="eyebrow">AI · Quant · Markets</span>
+      <h1>시장을 읽는<br>머신러닝과 <span class="hl">퀀트 리서치</span>.</h1>
+      <p class="lede">
+        ideabus는 AI 트레이딩 전략, 금융 데이터 분석, 그리고 리스크 프레임워크를 연구합니다.
+        데이터에서 알파를 찾고, 재현 가능한 백테스트로 검증합니다.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="#research">리서치 보기</a>
+        <a class="btn" href="#contact">문의하기</a>
+      </div>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="row"><span>SPY</span><span class="up">+0.42%</span></div>
+        <div class="row"><span>QQQ</span><span class="up">+0.71%</span></div>
+        <div class="row"><span>KOSPI</span><span class="down">−0.18%</span></div>
+        <div class="row"><span>BTC/USD</span><span class="up">+1.26%</span></div>
+        <div class="row"><span>US10Y</span><span class="down">−0.03</span></div>
+        <div class="row"><span>DXY</span><span class="up">+0.09%</span></div>
+      </div>
+    </section>
+
+    <section id="focus">
+      <h2>// Focus</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="tag">01 · Alpha Research</div>
+          <h3>팩터 & 시그널 발굴</h3>
+          <p>가격·거래량·대체 데이터에서 통계적 우위를 찾고, IC·IR·턴오버 기준으로 평가합니다.</p>
+        </div>
+        <div class="card">
+          <div class="tag">02 · ML for Markets</div>
+          <h3>시계열 모델링</h3>
+          <p>Gradient boosting, state-space, transformer 기반 모델로 수익률과 변동성을 예측합니다.</p>
+        </div>
+        <div class="card">
+          <div class="tag">03 · Execution</div>
+          <h3>체결 & 슬리피지</h3>
+          <p>마켓 임팩트 모델, TWAP/VWAP, 오더북 기반 집행 알고리즘을 설계합니다.</p>
+        </div>
+        <div class="card">
+          <div class="tag">04 · Risk</div>
+          <h3>리스크 프레임워크</h3>
+          <p>포지션 사이징, 드로다운 관리, 멀티팩터 위험 모델로 포트폴리오를 지킵니다.</p>
+        </div>
+        <div class="card">
+          <div class="tag">05 · Backtesting</div>
+          <h3>재현 가능한 백테스트</h3>
+          <p>룩어헤드 없는 시뮬레이션, 비용·수수료·차익 가정 명시, 결과를 코드와 함께 공개합니다.</p>
+        </div>
+        <div class="card">
+          <div class="tag">06 · Macro</div>
+          <h3>매크로 · 크로스에셋</h3>
+          <p>금리·FX·원자재 레짐 전환을 모델링하고 포트폴리오에 반영합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="research">
+      <h2>// Research notes</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="tag">Draft</div>
+          <h3>크로스섹셔널 모멘텀의 한계</h3>
+          <p>국면 전환 구간에서 모멘텀 팩터의 손실 패턴과 변동성 스케일링 효과를 정리합니다.</p>
+        </div>
+        <div class="card">
+          <div class="tag">Draft</div>
+          <h3>LLM 임베딩과 뉴스 센티먼트</h3>
+          <p>헤드라인 임베딩이 전통적 센티먼트 사전 대비 얼마나 추가 정보를 제공하는가.</p>
+        </div>
+        <div class="card">
+          <div class="tag">Draft</div>
+          <h3>실현변동성 예측 ensemble</h3>
+          <p>HAR, GARCH, LSTM 혼합 모델의 아웃오브샘플 성능 비교.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack">
+      <h2>// Stack</h2>
+      <div class="stack">
+        <span>Python</span><span>polars</span><span>numpy</span><span>pytorch</span>
+        <span>xgboost</span><span>statsmodels</span><span>DuckDB</span><span>Arrow</span>
+        <span>vectorbt</span><span>Interactive Brokers</span><span>Binance API</span>
+        <span>Parquet</span><span>Grafana</span><span>Docker</span>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>// Contact</h2>
+      <p style="margin:0 0 8px; font-size:17px;">
+        협업·리서치 문의는 이메일로 보내주세요.
+      </p>
+      <p style="margin:0; font-family: var(--mono); font-size:15px;">
+        <a href="mailto:hello@ideabus.io">hello@ideabus.io</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div>© <span id="year"></span> ideabus. All research for informational purposes only. Not investment advice.</div>
+    <div><a href="https://github.com/ideabus">github.com/ideabus</a></div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
 </html>
