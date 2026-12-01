@@ -155,6 +155,46 @@
       margin-bottom: 12px;
     }
 
+    .def {
+      margin: 0 0 28px;
+      max-width: 760px;
+      font-size: 17px;
+      color: var(--text);
+    }
+    .def strong { color: var(--accent); font-weight: 600; }
+    .def, .card p, .compare { word-break: keep-all; overflow-wrap: break-word; }
+
+    .compare {
+      margin-top: 28px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
+      font-size: 14px;
+    }
+    .compare .crow {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr 1.4fr;
+      gap: 12px;
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+    }
+    .compare .crow:first-child { border-top: none; }
+    .compare .crow span:first-child { color: var(--muted); }
+    .compare .head {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    @media (max-width: 560px) {
+      .nav { flex-wrap: wrap; }
+      .nav ul { flex-wrap: wrap; gap: 8px 16px; }
+      .compare .crow { grid-template-columns: 0.8fr 1fr 1fr; gap: 8px; padding: 10px 14px; font-size: 13px; }
+    }
+
     .stack {
       display: flex;
       flex-wrap: wrap;
@@ -207,6 +247,7 @@
       <div class="brand">ideabus<span class="dot">.</span></div>
       <ul>
         <li><a href="#focus">Focus</a></li>
+        <li><a href="#mechanical">기계적 매매</a></li>
         <li><a href="#research">Research</a></li>
         <li><a href="#stack">Stack</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -269,6 +310,66 @@
           <div class="tag">06 · Macro</div>
           <h3>매크로 · 크로스에셋</h3>
           <p>금리·FX·원자재 레짐 전환을 모델링하고 포트폴리오에 반영합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="mechanical">
+      <h2>// Definition · 기계적 매매</h2>
+      <p class="def">
+        <strong>기계적 매매(Mechanical Trading)</strong>란, 진입·청산·포지션 크기·손절 기준을
+        <strong>사전에 명문화된 규칙</strong>으로 정해 두고, 매매 시점의 감정이나 재량 판단을 배제한 채
+        그 규칙을 <strong>일관되게 실행</strong>하는 매매 방식을 말합니다.
+        규칙이 코드로 구현되어 자동 주문까지 이어지면 시스템 트레이딩(알고리즘 매매)이 됩니다.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <div class="tag">01 · Rule-based</div>
+          <h3>규칙의 명확성</h3>
+          <p>"언제 사고, 얼마나 사고, 언제 파는가"가 누가 봐도 같은 결론이 나오도록 수치로 정의됩니다.</p>
+        </div>
+        <div class="card">
+          <div class="tag">02 · No discretion</div>
+          <h3>재량·감정 배제</h3>
+          <p>공포와 탐욕, 손실 회피, 뇌동매매 같은 심리 편향이 실행 단계에 개입하지 않습니다.</p>
+        </div>
+        <div class="card">
+          <div class="tag">03 · Testable</div>
+          <h3>검증 가능성</h3>
+          <p>규칙이 명확하므로 과거 데이터로 백테스트하고, 성과와 리스크를 통계적으로 평가할 수 있습니다.</p>
+        </div>
+        <div class="card">
+          <div class="tag">04 · Consistent</div>
+          <h3>일관된 실행</h3>
+          <p>손실 구간에서도 규칙을 지키는 것이 핵심입니다. 규칙을 임의로 바꾸면 더 이상 기계적 매매가 아닙니다.</p>
+        </div>
+      </div>
+
+      <div class="compare" role="table" aria-label="기계적 매매와 재량 매매 비교">
+        <div class="crow head" role="row">
+          <span role="columnheader">구분</span>
+          <span role="columnheader">기계적 매매</span>
+          <span role="columnheader">재량 매매</span>
+        </div>
+        <div class="crow" role="row">
+          <span role="cell">의사결정</span>
+          <span role="cell">사전 정의된 규칙</span>
+          <span role="cell">트레이더의 판단·경험</span>
+        </div>
+        <div class="crow" role="row">
+          <span role="cell">심리 영향</span>
+          <span role="cell">최소화</span>
+          <span role="cell">큼</span>
+        </div>
+        <div class="crow" role="row">
+          <span role="cell">재현·검증</span>
+          <span role="cell">백테스트로 가능</span>
+          <span role="cell">어려움</span>
+        </div>
+        <div class="crow" role="row">
+          <span role="cell">유연성</span>
+          <span role="cell">규칙 밖 상황에 취약</span>
+          <span role="cell">상황 변화에 적응</span>
         </div>
       </div>
     </section>
