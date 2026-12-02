@@ -4,7 +4,7 @@ Guidance for AI assistants working in this repository.
 
 ## Repository overview
 
-This is `ideabus.github.io` — a GitHub Pages site served from the `main` branch of the repo root. The site is currently a single static HTML page; there is no build step, framework, or generator (no Jekyll `_config.yml`, no `package.json`, no static-site generator config).
+This is `ideabus.github.io` — a GitHub Pages site served from the `main` branch of the repo root. The site is a few static HTML pages; there is no build step, framework, or generator (no Jekyll `_config.yml`, no `package.json`, no static-site generator config).
 
 GitHub Pages serves `index.html` directly at https://ideabus.github.io/.
 
@@ -12,13 +12,16 @@ GitHub Pages serves `index.html` directly at https://ideabus.github.io/.
 
 ```
 .
-├── index.html      # The entire site — a single static HTML page
-├── README.md       # One-liner placeholder
-├── LICENSE         # Apache License 2.0
-└── .gitignore      # Python-flavored (carried over from a template; no Python code present)
+├── index.html            # Landing page for the fictional "ideabus" AI trading & finance brand
+├── sqlite-mcp-plan.html  # Subpage: SQLite3 FastMCP server plan (self-contained, linked from index.html)
+├── README.md             # One-liner placeholder
+├── LICENSE               # Apache License 2.0
+└── .gitignore            # Python-flavored (carried over from a template; no Python code present)
 ```
 
-That is the whole repository. There are no other directories, no assets, no CSS/JS files, no tests.
+Each page is a self-contained HTML file with inline CSS and no external dependencies. There are no other directories, no assets, no JS files, no tests. Pages are served at `https://ideabus.github.io/<file>`.
+
+Keep personal and machine-specific details (OS/kernel versions, usernames, local paths, emails other than the public contact) out of published pages; generalize them.
 
 ## Working in this repo
 
